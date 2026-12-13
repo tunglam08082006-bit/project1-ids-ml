@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.streamlit/
+*.csv
+!Web_Demo/Source_files/data/*.csv.gz
+ket_qua/

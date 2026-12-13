@@ -1,0 +1,12 @@
+# Notebook (Google Colab) và mã tiền xử lý
+numpy>=2.0
+pandas>=2.2
+scikit-learn==1.7.2
+xgboost==3.1.1
+matplotlib>=3.8
+joblib>=1.3
+
+# Chỉ cần khi chạy tien_xu_ly/build_report.py (tạo báo cáo PDF tuần 4-5)
+reportlab==4.4.9
+pypdfium2==5.14.0
+Pillow
