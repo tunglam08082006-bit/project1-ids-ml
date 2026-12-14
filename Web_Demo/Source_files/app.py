@@ -91,7 +91,7 @@ elif source == 'Tải file CSV lên':
     if up is not None:
         data_key, loader = ('upload', up.name, up.size, read_mode, n_value), make_loader(up)
 else:
-    path = st.sidebar.text_input('Đường dẫn đầy đủ tới file CSV', placeholder=r'D:\data\NF-CSE-CIC-IDS2018-v3.csv')
+    path = st.sidebar.text_input('Đường dẫn đầy đủ tới file CSV', placeholder=r'D:\data\NF-UNSW-NB15-v3.csv')
     if path:
         p = Path(path.strip().strip('"'))
         if p.is_file():

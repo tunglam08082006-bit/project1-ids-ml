@@ -92,7 +92,7 @@ Seed dùng chung: 202416541.
 
 ## 5. Đánh giá bổ sung (notebook 04)
 
-Notebook `04_danh_gia_bo_sung` dùng lại cấu hình đã chốt ở notebook 03 và đánh giá thêm: khoảng tin cậy 95% bằng block bootstrap, độ nhạy của ngưỡng, nhiều seed, kết quả theo giờ, FP trong nhóm Benign khó, gộp cảnh báo thành sự cố, cảnh báo 3 mức, kết hợp DT với XGBoost, calibration và so sánh với baseline (luật 1 đặc trưng, cây độ sâu 3, Logistic Regression, Isolation Forest). Có thể chạy thêm trên bộ NetFlow v3 khác bằng biến `EXTRA_CSV`.
+Notebook `04_danh_gia_bo_sung` dùng lại cấu hình đã chốt ở notebook 03 và đánh giá thêm: khoảng tin cậy 95% bằng block bootstrap, độ nhạy của ngưỡng, nhiều seed, kết quả theo giờ, FP trong nhóm Benign khó, gộp cảnh báo thành sự cố, cảnh báo 3 mức, kết hợp DT với XGBoost, calibration và so sánh với baseline (luật 1 đặc trưng, cây độ sâu 3, Logistic Regression, Isolation Forest).
 
 Kết quả lưu ở `MyDrive/Project1_v3/danh_gia_bo_sung/<run>/`, file `tom_tat.md` có sẵn các bảng.
 
