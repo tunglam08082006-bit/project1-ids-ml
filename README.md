@@ -1,7 +1,7 @@
 # Project I — Phân tích Network Flow ứng dụng học máy nhằm phát hiện và giảm thiểu cảnh báo sai
 
 Sinh viên: Hoàng Tùng Lâm — MSSV 202416541
-GVHD: Nguyễn Thị Thu Giang — Khoa Kỹ thuật Máy tính, Đại học Bách khoa Hà Nội
+GVHD: Nguyễn Thị Thu Giang - Đại học Bách khoa Hà Nội
 
 Đề tài phân loại từng bản ghi Network Flow là bình thường (Benign) hay tấn công (Attack) trên bộ dữ liệu NF-UNSW-NB15-v3, tập trung vào giảm cảnh báo sai và giải thích vì sao có cảnh báo. Mô hình chính là Decision Tree, Random Forest và XGBoost dùng để so sánh.
 
