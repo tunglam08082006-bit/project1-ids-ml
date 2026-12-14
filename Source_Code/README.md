@@ -24,7 +24,7 @@ Source_Code/
         ├── 02_giam_canh_bao_sai.ipynb  chia theo thời gian, phân tích FP, tối ưu (tuần 8-9)
         ├── 03_xuat_mo_hinh.ipynb       huấn luyện lại cấu hình đã chốt và xuất mô hình (tuần 10-11)
         ├── 04_danh_gia_bo_sung.ipynb   khoảng tin cậy, độ ổn định, gộp cảnh báo, baseline
-        └── 05_thi_nghiem_bo_sung.ipynb recall theo loại tấn công, hiệu năng, đảo chiều thời gian, bỏ một máy tấn công
+        └── 05_thi_nghiem_bo_sung.ipynb recall theo loại tấn công, hiệu năng, đảo chiều thời gian, bỏ một máy tấn công, đánh giá thử dataset khác
 ```
 
 ## 1. Chuẩn bị
@@ -70,7 +70,7 @@ Chương trình lần lượt: kiểm tra chất lượng dữ liệu, bỏ 14.8
 | `02_giam_canh_bao_sai` | Phân tích FP, chỉnh ngưỡng, trọng số lớp, chọn đặc trưng, tối ưu tham số, so sánh trước/sau | 45-70 phút |
 | `03_xuat_mo_hinh` | Huấn luyện lại 3 mô hình đã chốt, xuất sang JSON cho chương trình demo | 5-10 phút |
 | `04_danh_gia_bo_sung` | Khoảng tin cậy (block bootstrap), độ nhạy của ngưỡng, nhiều seed, kết quả theo giờ, phân tích Benign khó, gộp cảnh báo thành sự cố, cảnh báo 3 mức, calibration, so với baseline | 40-70 phút |
-| `05_thi_nghiem_bo_sung` | Recall theo loại tấn công, phân tích sự cố tấn công, hiệu năng, đảo chiều thời gian, bỏ một máy tấn công | 40-60 phút |
+| `05_thi_nghiem_bo_sung` | Recall theo loại tấn công, phân tích sự cố tấn công, hiệu năng, đảo chiều thời gian, bỏ một máy tấn công, đánh giá thử dataset khác | 40-60 phút |
 
 Notebook 01 và 02 có biến `QUICK_MODE` để chạy thử nhanh trên 20% dữ liệu, và `RESUME_RUN` để chạy tiếp nếu Colab bị ngắt. Nếu để dữ liệu ở chỗ khác thì sửa biến `DATA_DIR` ở ô Cấu hình.
 
@@ -99,3 +99,5 @@ Kết quả lưu ở `MyDrive/Project1_v3/danh_gia_bo_sung/<run>/`, file `tom_ta
 ## 6. Thí nghiệm bổ sung (notebook 05)
 
 Notebook `05_thi_nghiem_bo_sung` dùng cùng dữ liệu với notebook 04. Kết quả lưu ở `MyDrive/Project1_v3/thi_nghiem_bo_sung/<run>/`.
+
+Phần 10 (đánh giá thử dataset khác) chạy ba mô hình đã chốt, không huấn luyện lại, trên bộ NF-CSE-CIC-IDS2018-v3 (lấy mẫu 2.000.000 flow Benign và 500.000 flow tấn công). Notebook tự tìm file CSV của bộ này trong `MyDrive`; nếu không có file thì bỏ qua phần này. Đây chỉ là đánh giá thử, mô hình không được tối ưu cho bộ dữ liệu này.
