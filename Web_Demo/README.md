@@ -83,7 +83,7 @@ copy ..\Configuration\config.toml .streamlit\config.toml                     # m
 ## 3. Lưu ý
 
 - Ngày 22-23/01/2015 là dữ liệu đã dùng để huấn luyện. Chạy trên file CSV gốc đầy đủ sẽ cho chỉ số cao hơn thực tế, nên để đánh giá thì dùng dữ liệu ngày 18/02/2015 (file demo).
-- Mô hình chỉ học trên dữ liệu UNSW-NB15. Một thử nghiệm sơ bộ trên bộ NetFlow v3 khác cho tỷ lệ cảnh báo sai tăng mạnh, nên muốn dùng cho mạng khác phải đánh giá và huấn luyện lại.
+- Mô hình chỉ học trên dữ liệu UNSW-NB15 và chưa được kiểm chứng trên mạng khác; muốn dùng cho mạng khác cần đánh giá và huấn luyện lại.
 - IP, subnet, giao thức chỉ dùng để thống kê, mô hình không dùng IP.
 
 ## Đo hiệu năng
