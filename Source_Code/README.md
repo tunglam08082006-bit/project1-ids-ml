@@ -45,6 +45,8 @@ Lần đầu script tạo môi trường `.venv`, cài thư viện trong `requir
 | `NF-UNSW-NB15-v3.csv.gz` | Bộ dữ liệu gốc (nén gzip), các notebook đọc trực tiếp file nén |
 | `train.csv.gz`, `validation.csv.gz`, `test.csv.gz` | Kết quả chia ở bước tiền xử lý (mục 2), mỗi nhóm 5-tuple chỉ nằm trong một tập |
 
+**Lưu ý về cách chia.** Ba file `train/validation/test.csv.gz` là bản chia ngẫu nhiên 6-2-2 theo nhóm 5-tuple ở bước tiền xử lý ban đầu. Các notebook 01–05 không huấn luyện trực tiếp trên bản này mà đọc file gốc, bỏ dòng trùng rồi chia lại theo thời gian: train là ngày 22–23/01/2015 (trừ các dòng thuộc validation cũ), validation là các dòng thuộc validation cũ trong ngày 22–23/01, test là toàn bộ ngày 18/02/2015. Ba file trên chỉ dùng để xác định phần validation.
+
 Khi không chạy trên Colab, notebook tự bỏ qua bước kết nối Google Drive và đọc dữ liệu ở `Source_files/du_lieu/`. Muốn để dữ liệu ở chỗ khác thì đặt biến môi trường `P1_DATA_DIR` trỏ tới thư mục đó. Kết quả mỗi lần chạy lưu ở thư mục con trong `du_lieu/`.
 
 Chạy bằng lệnh (nếu script lỗi):
