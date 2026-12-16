@@ -6,3 +6,4 @@ __pycache__/
 *.csv
 !Web_Demo/Source_files/data/*.csv.gz
 ket_qua/
+Source_Code/Source_files/du_lieu/

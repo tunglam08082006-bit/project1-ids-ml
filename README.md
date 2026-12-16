@@ -7,7 +7,7 @@ GVHD: Nguyễn Thị Thu Giang - Đại học Bách khoa Hà Nội
 
 | Thư mục | Nội dung |
 |---|---|
-| [`Source_Code/`](Source_Code) | Mã tiền xử lý và các notebook huấn luyện, đánh giá, xuất mô hình (chạy trên Google Colab) |
+| [`Source_Code/`](Source_Code) | Mã tiền xử lý và các notebook huấn luyện, đánh giá, xuất mô hình (chạy trên máy hoặc Google Colab, dữ liệu đã chia sẵn) |
 | [`Web_Demo/`](Web_Demo) | Chương trình demo chạy trên localhost (Streamlit), có sẵn mô hình và dữ liệu mẫu |
 
 ## Chạy nhanh chương trình demo
@@ -22,7 +22,18 @@ cd project1-ids-ml/Web_Demo/Source_files
 - Windows: nháy đúp `chay_ung_dung.bat`
 - macOS / Linux: `./chay_ung_dung.sh`
 
-Trình duyệt sẽ mở http://localhost:8501. Hướng dẫn chi tiết xem [Web_Demo/README.md](Web_Demo/README.md), còn cách chạy lại thực nghiệm xem [Source_Code/README.md](Source_Code/README.md).
+Trình duyệt sẽ mở http://localhost:8501.
+
+## Chạy lại các notebook trên máy (không cần Colab)
+
+Trong `Source_Code/Source_files`:
+
+- Windows: nháy đúp `chay_notebook.bat`
+- macOS / Linux: `./chay_notebook.sh`
+
+Script cài thư viện, tải dữ liệu đã chia sẵn từ mục [Releases](https://github.com/tunglam08082006-bit/project1-ids-ml/releases/tag/du-lieu-v1) rồi mở Jupyter.
+
+Hướng dẫn chi tiết xem [Web_Demo/README.md](Web_Demo/README.md), còn cách chạy lại thực nghiệm xem [Source_Code/README.md](Source_Code/README.md).
 
 ## Kết quả chính (test ngày 18/02/2015)
 

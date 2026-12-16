@@ -13,19 +13,50 @@ Source_Code/
 ├── README.md
 ├── requirements.txt
 └── Source_files/
+    ├── chay_notebook.bat               Windows: cài thư viện, tải dữ liệu, mở Jupyter
+    ├── chay_notebook.sh                macOS / Linux: như trên
+    ├── tai_du_lieu.py                  tải dữ liệu đã chia sẵn vào du_lieu/
+    ├── du_lieu/                        (tạo khi tải, không đưa lên Git)
     ├── tien_xu_ly/                     Tuần 4-5, chạy trên máy
     │   ├── run_all.py                  chạy cả 3 bước bên dưới
     │   ├── prepare_data.py             kiểm tra chất lượng, làm sạch, chia 6-2-2 theo nhóm 5-tuple
     │   ├── analyze_details.py          thống kê mô tả (nhãn, đặc trưng, theo ngày)
     │   ├── build_report.py             tạo báo cáo PDF/Markdown và hình của tuần 4-5
     │   └── load_data.py                hàm đọc dữ liệu đã chia
-    └── notebooks/                      Chạy trên Google Colab
+    └── notebooks/                      Chạy trên máy (Jupyter) hoặc Google Colab
         ├── 01_xu_ly_lai_du_lieu.ipynb  xem lại tiền xử lý theo nhận xét của cô (Phần A, B)
         ├── 02_giam_canh_bao_sai.ipynb  chia theo thời gian, phân tích FP, tối ưu (tuần 8-9)
         ├── 03_xuat_mo_hinh.ipynb       huấn luyện lại cấu hình đã chốt và xuất mô hình (tuần 10-11)
         ├── 04_danh_gia_bo_sung.ipynb   khoảng tin cậy, độ ổn định, gộp cảnh báo, baseline
         └── 05_thi_nghiem_bo_sung.ipynb recall theo loại tấn công, hiệu năng, đảo chiều thời gian, bỏ một máy tấn công, đánh giá thử dataset khác
 ```
+
+## Chạy nhanh trên máy (không cần Colab, không cần tự chia dữ liệu)
+
+Cần Python 3.10 trở lên.
+
+- Windows: vào `Source_files`, nháy đúp `chay_notebook.bat`
+- macOS / Linux: `cd Source_files && ./chay_notebook.sh`
+
+Lần đầu script tạo môi trường `.venv`, cài thư viện trong `requirements.txt`, tải 4 file dữ liệu từ mục [Releases](https://github.com/tunglam08082006-bit/project1-ids-ml/releases/tag/du-lieu-v1) vào `Source_files/du_lieu/` rồi mở Jupyter. Mở notebook theo thứ tự 01 → 05, chọn Run → Run All Cells.
+
+| File | Nội dung |
+|---|---|
+| `NF-UNSW-NB15-v3.csv.gz` | Bộ dữ liệu gốc (nén gzip), các notebook đọc trực tiếp file nén |
+| `train.csv.gz`, `validation.csv.gz`, `test.csv.gz` | Kết quả chia ở bước tiền xử lý (mục 2), mỗi nhóm 5-tuple chỉ nằm trong một tập |
+
+Khi không chạy trên Colab, notebook tự bỏ qua bước kết nối Google Drive và đọc dữ liệu ở `Source_files/du_lieu/`. Muốn để dữ liệu ở chỗ khác thì đặt biến môi trường `P1_DATA_DIR` trỏ tới thư mục đó. Kết quả mỗi lần chạy lưu ở thư mục con trong `du_lieu/`.
+
+Chạy bằng lệnh (nếu script lỗi):
+```bash
+cd Source_files
+python -m venv .venv
+.venv\Scripts\python -m pip install -r ..\requirements.txt      # macOS/Linux: .venv/bin/python, ../
+.venv\Scripts\python tai_du_lieu.py
+.venv\Scripts\python -m jupyter notebook --notebook-dir=notebooks
+```
+
+Phần dưới đây mô tả cách tự tạo lại dữ liệu từ đầu và cách chạy trên Colab.
 
 ## 1. Chuẩn bị
 
@@ -58,7 +89,7 @@ python run_all.py --input <duong_dan>/NF-UNSW-NB15-v3.csv --dictionary <duong_da
 
 Chương trình lần lượt: kiểm tra chất lượng dữ liệu, bỏ 14.815 dòng trùng, chia train/validation/test theo tỷ lệ 6-2-2 sao cho mỗi nhóm 5-tuple chỉ nằm trong một tập, thống kê mô tả rồi tạo báo cáo. Kết quả nằm trong thư mục `ket_qua/`, ba file `train.csv.gz`, `validation.csv.gz`, `test.csv.gz` dùng cho các notebook nằm ở `ket_qua/data/`.
 
-## 3. Chạy các notebook trên Colab
+## 3. Chạy các notebook trên Colab (không bắt buộc)
 
 1. Tạo thư mục `MyDrive/Project1_v3/` trên Google Drive, chép vào đó file `NF-UNSW-NB15-v3.csv` và 3 file `train/validation/test.csv.gz` ở bước 2 (trong `ket_qua/data/`).
 2. Mở các notebook trong `Source_files/notebooks/` trên Colab (File → Upload notebook), chọn Runtime → Run all. Notebook sẽ hỏi quyền truy cập Drive.
@@ -72,7 +103,7 @@ Chương trình lần lượt: kiểm tra chất lượng dữ liệu, bỏ 14.8
 | `04_danh_gia_bo_sung` | Khoảng tin cậy (block bootstrap), độ nhạy của ngưỡng, nhiều seed, kết quả theo giờ, phân tích Benign khó, gộp cảnh báo thành sự cố, cảnh báo 3 mức, calibration, so với baseline | 40-70 phút |
 | `05_thi_nghiem_bo_sung` | Recall theo loại tấn công, phân tích sự cố tấn công, hiệu năng, đảo chiều thời gian, bỏ một máy tấn công, đánh giá thử dataset khác | 40-60 phút |
 
-Notebook 01 và 02 có biến `QUICK_MODE` để chạy thử nhanh trên 20% dữ liệu, và `RESUME_RUN` để chạy tiếp nếu Colab bị ngắt. Nếu để dữ liệu ở chỗ khác thì sửa biến `DATA_DIR` ở ô Cấu hình.
+Notebook 01 và 02 có biến `QUICK_MODE` để chạy thử nhanh trên 20% dữ liệu, và `RESUME_RUN` để chạy tiếp nếu bị ngắt giữa chừng. Nếu để dữ liệu ở chỗ khác thì sửa biến `DATA_DIR` ở ô Cấu hình.
 
 Notebook 03 tạo file `goi_mo_hinh.zip`. Giải nén vào `Web_Demo/Source_files/` (ghi đè `models/` và `data/`) để chương trình demo dùng mô hình mới.
 
@@ -94,10 +125,10 @@ Seed dùng chung: 202416541.
 
 Notebook `04_danh_gia_bo_sung` dùng lại cấu hình đã chốt ở notebook 03 và đánh giá thêm: khoảng tin cậy 95% bằng block bootstrap, độ nhạy của ngưỡng, nhiều seed, kết quả theo giờ, FP trong nhóm Benign khó, gộp cảnh báo thành sự cố, cảnh báo 3 mức, kết hợp DT với XGBoost, calibration và so sánh với baseline (luật 1 đặc trưng, cây độ sâu 3, Logistic Regression, Isolation Forest).
 
-Kết quả lưu ở `MyDrive/Project1_v3/danh_gia_bo_sung/<run>/`, file `tom_tat.md` có sẵn các bảng.
+Kết quả lưu ở `<thư mục dữ liệu>/danh_gia_bo_sung/<run>/` (trên Colab là `MyDrive/Project1_v3/`), file `tom_tat.md` có sẵn các bảng.
 
 ## 6. Thí nghiệm bổ sung (notebook 05)
 
-Notebook `05_thi_nghiem_bo_sung` dùng cùng dữ liệu với notebook 04. Kết quả lưu ở `MyDrive/Project1_v3/thi_nghiem_bo_sung/<run>/`.
+Notebook `05_thi_nghiem_bo_sung` dùng cùng dữ liệu với notebook 04. Kết quả lưu ở `<thư mục dữ liệu>/thi_nghiem_bo_sung/<run>/`.
 
 Phần 10 (đánh giá thử dataset khác) chạy ba mô hình đã chốt, không huấn luyện lại, trên bộ NF-CSE-CIC-IDS2018-v3 (lấy mẫu 2.000.000 flow Benign và 500.000 flow tấn công). Notebook tự tìm file CSV của bộ này trong `MyDrive`; nếu không có file thì bỏ qua phần này. Đây chỉ là đánh giá thử, mô hình không được tối ưu cho bộ dữ liệu này.
